@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>CFA L1 Prep Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:wght@500;600;700&display=swap">
+<style id="lock-css">
+:root {
+  --bg: #f4f6f4; --surface: #ffffff; --ink: #15202b; --ink-2: #46515e; --ink-3: #6f7a86;
+  --rule: #d6dcdf; --rule-strong: #b9c2c8; --accent: #0a5cad; --accent-ink: #ffffff; --accent-soft: #e2edf9;
+  --bad: #b3261e; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d141c; --surface: #131c26; --ink: #e7edf3; --ink-2: #b4c0cc; --ink-3: #8593a2;
+    --rule: #263443; --rule-strong: #3a4b5d; --accent: #6aa9ec; --accent-ink: #08121c; --accent-soft: #16304d;
+    --bad: #f08079; color-scheme: dark;
+  }
+}
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; }
+#lock { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding-block: max(32px, env(safe-area-inset-top, 0px)) max(32px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+#lock .card { box-sizing: border-box; width: 100%; max-width: 420px; display: grid; gap: 14px; padding: 28px 26px 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 1px 2px rgba(21, 32, 43, .06), 0 6px 24px rgba(21, 32, 43, .06); }
+#lock .brand { display: flex; align-items: center; gap: 12px; }
+#lock .mark { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 17px/1 "Spectral", "Iowan Old Style", Georgia, serif; letter-spacing: -.02em; }
+#lock .brand b { display: block; font-size: 15px; font-weight: 600; }
+#lock .brand small { display: block; font-size: 12.5px; color: var(--ink-3); }
+#lock h1 { margin: 8px 0 0; font: 600 27px/1.15 "Spectral", "Iowan Old Style", Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+#lock p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+#lock label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+#lock input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: 500 17px/1 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .01em; }
+#lock input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#lock button { height: 48px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+#lock button:disabled { opacity: .55; cursor: default; }
+#lock .msg { min-height: 1.5em; font-size: 13.5px; color: var(--ink-2); }
+#lock .msg.bad { color: var(--bad); }
+#lock .fine { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-3); }
+</style>
+<style id="oops-css">
+#oops { position: fixed; z-index: 99; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); padding: 12px 14px; border-radius: 12px; background: #b3261e; color: #fff; font: 14px/1.45 system-ui, -apple-system, sans-serif; }
+#oops button { margin-left: 8px; padding: 4px 10px; border: 0; border-radius: 7px; background: #fff; color: #b3261e; font: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+<main id="lock">
+  <form class="card" id="lf" novalidate>
+    <div class="brand"><span class="mark">L1</span><span><b>CFA Prep Portal</b><small>iPad copy · Level I, 2027 curriculum</small></span></div>
+    <h1>Unlock the portal</h1>
+    <p id="lp">Type the passphrase Claude gave you. This iPad remembers it, so you only do this once.</p>
+    <label id="ll">Passphrase<input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="msg"></label>
+    <button id="go" type="submit">Unlock</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <p class="fine">This copy saves your progress in Safari on this iPad. To add it to your synced portal, use Preferences → Move progress between devices.</p>
+  </form>
+  <noscript><p>Turn on JavaScript in Safari’s settings to open the portal.</p></noscript>
+</main>
+<script>
+(function () {
+  'use strict';
+  var CFG = /*CFG*/null;
+  var KEY = 'cfa.vault';
+  var enc = new TextEncoder();
+  var $ = function (id) { return document.getElementById(id); };
+  var st = 'form', busy = false, aes = null;
+
+  function say(t, bad) { var m = $('msg'); if (!m) return; m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : ''); }
+  function state(s) {
+    st = s;
+    $('ll').hidden = s !== 'form'; $('lp').hidden = s !== 'form';
+    $('go').hidden = s === 'opening'; $('go').disabled = false; $('go').textContent = s === 'retry' ? 'Try again' : 'Unlock';
+  }
+  function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+  function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  // capitals, spaces and hyphens don't matter: "Cedar orbit velvet 58" and "cedar-orbit-velvet-58" are the same
+  function norm(p) { return String(p || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function supported() {
+    try { return !!(window.crypto && crypto.subtle && window.fetch && window.DOMParser && window.TextDecoder && window.DecompressionStream && window.Response && window.Blob && Blob.prototype.stream); }
+    catch (e) { return false; }
+  }
+  function netErr(m) { var e = new Error(m); e.net = true; return e; }
+
+  async function aesFrom(master) {
+    var base = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode('cfa-portal'), info: enc.encode('cfa-aes') }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }
+  async function unseal(u8, key) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, key, u8.subarray(12))); }
+  async function gunzip(u8) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+  async function get(path) {
+    var r;
+    try { r = await fetch(path + '.enc?v=' + (CFG.files[path] || CFG.build)); } catch (e) { throw netErr(e && e.message || 'offline'); }
+    if (!r.ok) throw netErr('HTTP ' + r.status);
+    var buf;
+    try { buf = new Uint8Array(await r.arrayBuffer()); } catch (e) { throw netErr(e && e.message || 'download stopped'); }
+    return unseal(buf, aes);
+  }
+  // what the portal uses to read this copy's locked files
+  var vault = {
+    ipad: true, build: CFG && CFG.build,
+    bytes: function (path) { return get(path); },
+    text: async function (path) { return new TextDecoder().decode(await gunzip(await get(path))); },
+    json: async function (path) { return JSON.parse(await vault.text(path)); },
+    blob: async function (path, type) { return new Blob([await get(path)], { type: type || 'application/octet-stream' }); },
+    forget: function () { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); }
+  };
+
+  async function accept(master) {
+    var key = await aesFrom(master);
+    try { await unseal(unb64(CFG.check), key); } catch (e) { return false; }
+    aes = key;
+    return true;
+  }
+  function runScript(n) {
+    return new Promise(function (res) {
+      var s = document.createElement('script');
+      for (var i = 0; i < n.attributes.length; i++) s.setAttribute(n.attributes[i].name, n.attributes[i].value);
+      if (n.hasAttribute('src')) {
+        var t = setTimeout(res, 10000); // a slow maths library must not hold the portal back
+        s.onload = s.onerror = function () { clearTimeout(t); res(); };
+        document.body.appendChild(s);
+      } else { s.textContent = n.textContent; document.body.appendChild(s); res(); }
+    });
+  }
+  async function mount(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var styles = doc.head ? doc.head.querySelectorAll('style') : [];
+    var nodes = Array.prototype.slice.call(doc.body.childNodes);
+    var first = null;
+    var catchErr = function (ev) { if (!first) first = ev && (ev.message || (ev.error && ev.error.message)) || 'unknown error'; };
+    window.addEventListener('error', catchErr);
+    var lock = $('lock'), css = $('lock-css');
+    if (lock) lock.remove();
+    if (css) css.remove();
+    for (var i = 0; i < styles.length; i++) { var s = document.createElement('style'); s.textContent = styles[i].textContent; document.head.appendChild(s); }
+    for (var j = 0; j < nodes.length; j++) {
+      var n = nodes[j];
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === 'TITLE') { document.title = n.textContent; continue; }
+      if (n.tagName === 'SCRIPT') { await runScript(n); continue; }
+      document.body.appendChild(document.importNode(n, true));
+    }
+    setTimeout(function () {
+      window.removeEventListener('error', catchErr);
+      var view = document.getElementById('view');
+      if (first && (!view || !view.children.length)) oops('The portal hit a problem while opening: ' + first);
+    }, 3000);
+  }
+  function oops(t) {
+    var d = document.createElement('div'); d.id = 'oops'; d.setAttribute('role', 'alert'); d.textContent = t + ' ';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Reload'; b.onclick = function () { location.reload(); };
+    d.appendChild(b); document.body.appendChild(d);
+  }
+  async function open(master) {
+    state('opening'); say('Opening the portal…');
+    if (master) { try { localStorage.setItem(KEY, JSON.stringify({ k: b64(master), b: CFG.build })); } catch (e) { /* private browsing: ask again next time */ } }
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { }); } catch (e) { /* ignore */ }
+    var html = new TextDecoder().decode(await gunzip(await get('app')));
+    window.__cfaVault = vault;
+    await mount(html);
+  }
+  function failed(e) {
+    if (!$('lock')) { oops('The portal couldn’t open: ' + (e && e.message || e)); return; }
+    state('retry');
+    say(e && e.net ? 'The portal’s files couldn’t be downloaded. Check that this iPad is online, then try again.' : 'The portal couldn’t be opened (' + (e && e.message || e) + '). Try again, or reload the page.', true);
+  }
+
+  $('lf').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    if (st === 'retry') { location.reload(); return; }
+    var p = norm($('pw').value);
+    if (!p) { say('Type the passphrase first.', true); $('pw').focus(); return; }
+    busy = true; $('go').disabled = true; say('Checking…');
+    try {
+      var base = await crypto.subtle.importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveBits']);
+      var master = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(CFG.salt), iterations: CFG.iter }, base, 256));
+      if (!await accept(master)) {
+        busy = false; $('go').disabled = false;
+        say('That passphrase doesn’t match. Check the four words and the number, then try again.', true);
+        $('pw').focus(); $('pw').select();
+        return;
+      }
+      await open(master);
+    } catch (e) { busy = false; failed(e); }
+  });
+
+  (async function start() {
+    if (!CFG || !supported()) {
+      state('form'); $('pw').disabled = true; $('go').disabled = true;
+      say('This browser is missing something the iPad copy needs. It works in Safari on iPadOS 16.4 or later.', true);
+      return;
+    }
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    if (saved && saved.k) {
+      state('opening'); say('Opening the portal…');
+      var ok = false;
+      try { ok = await accept(unb64(saved.k)); } catch (e) { ok = false; }
+      if (ok) { try { await open(null); } catch (e) { failed(e); } return; }
+      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+      state('form'); say('This copy has a new passphrase. Type it to continue.');
+      return;
+    }
+    state('form');
+  })();
+})();
+</script>
+</body>
+</html>
